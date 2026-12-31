@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a0505">
+  <title>岁岁常欢愉 · 2027 丁未羊年除夕雅居</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/room.css">
+  <link rel="stylesheet" href="css/objects.css">
+  <link rel="stylesheet" href="css/items.css">
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+  <canvas id="bg-stars" class="bg-layer"></canvas>
+  <canvas id="bg-glow" class="bg-layer"></canvas>
+
+  <!-- 场景一：粒子红梅开场 -->
+  <section id="scene-intro" class="scene active">
+    <canvas id="intro-canvas"></canvas>
+    <div id="intro-caption" class="intro-caption">
+      <p class="eyebrow">✦ 2027 · 阿晶的本命年 ✦</p>
+      <h1>丁未迎春 · 暗香浮动</h1>
+      <p class="intro-to">致 · <span data-field="herName"></span></p>
+      <p>愿 2027 丁未新岁，</p>
+      <p>满树红梅为你盛开，</p>
+      <p>窗外万千烟火为你亮起。</p>
+      <p>岁岁常欢愉，年年皆胜意，</p>
+      <p>往后余生，共守每个良宵。</p>
+    </div>
+    <div class="intro-actions">
+      <button class="btn btn-ghost" id="btn-replay">
+        <span class="btn-icon">↻</span>再看一次
+      </button>
+      <button class="btn btn-primary" id="btn-to-letter">
+        <span class="btn-icon">✦</span>进入除夕雅居
+      </button>
+    </div>
+  </section>
+
+  <!-- 场景二：除夕信笺 -->
+  <section id="scene-letter" class="scene">
+    <div class="letter-card">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="eyebrow dark" data-field="letter.heading"></p>
+      <p class="letter-sub" data-field="letter.sub"></p>
+      <div class="letter-body">
+        <p class="letter-salutation" data-field="letter.salutation"></p>
+        <div id="letter-lines"></div>
+        <p class="letter-sign" data-field="letter.sign"></p>
+      </div>
+      <button class="btn btn-primary btn-wide" id="btn-start">
+        <span data-field="letter.button"></span>
+      </button>
+      <a href="#" class="skip-link hidden" id="btn-skip" data-field="letter.skip"></a>
+    </div>
+  </section>
+
+  <!-- 场景三：除夕雅居 -->
+  <section id="scene-room" class="scene">
+    <div id="room-viewport">
+      <div id="room" class="room">
+        <div class="wall"></div>
+        <div class="floor"></div>
+
+        <!-- 月洞窗 -->
+        <div class="moon-window hotspot" data-object="window" data-tip="点一下窗户，放烟花">
+          <div class="window-frame"></div>
+          <div class="window-view">
+            <div class="window-sky"></div>
+            <div class="window-moon"></div>
+            <div class="window-building b1"></div>
+            <div class="window-building b2"></div>
+            <div class="window-bridge"></div>
+            <canvas id="fireworks-canvas"></canvas>
+          </div>
+          <div class="window-sill"></div>
+        </div>
+
+        <!-- 对联 -->
+        <div class="couplet left" data-field="coupletLeft"></div>
+        <div class="couplet right" data-field="coupletRight"></div>
+
+        <!-- 灯笼 -->
+        <div class="lantern l1"><div class="lantern-body"></div><div class="lantern-tassel"></div></div>
+        <div class="lantern l2"><div class="lantern-body"></div><div class="lantern-tassel"></div></div>
+        <div class="lantern l3"><div class="lantern-body"></div><div class="lantern-tassel"></div></div>
+
+        <!-- 红梅树 -->
+        <div class="tree hotspot" data-object="tree" data-tip="点一下红梅树">
+          <div class="trunk"></div>
+          <div class="branch br1"></div>
+          <div class="branch br2"></div>
+          <div class="branch br3"></div>
+          <div class="blossoms" id="blossoms"></div>
+          <div class="tree-lantern"></div>
+          <canvas id="fireflies-canvas"></canvas>
+        </div>
+
+        <!-- 迎春屏 -->
+        <div class="signboard hotspot" data-object="sign" data-tip="点一下，再看一遍信">
+          <div class="sign-face">
+            <p class="eyebrow">✦ 2027 · 丁未羊年 ✦</p>
+            <h3>丁未迎春</h3>
+            <p class="sign-small">红梅映暖灯</p>
+            <p class="sign-small">烟火共良宵</p>
+            <p class="sign-sub" id="countdown-text"></p>
+            <p class="sign-small">新的一年，也要一起过</p>
+          </div>
+        </div>
+
+        <!-- 砖墙火盆 -->
+        <div class="fireplace">
+          <div class="brick-wall">
+            <div class="wall-frame">
+              <div class="frame-art"></div>
+              <div class="frame-caption">岁岁常欢愉 · 丁未除夕夜</div>
+            </div>
+            <div class="mantel"></div>
+          </div>
+          <div class="brazier hotspot" data-object="brazier" data-tip="点一下炭火盆">
+            <div class="brazier-bowl"></div>
+            <div class="fire" id="fire">
+              <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 地毯与茶几 -->
+        <div class="rug"></div>
+        <div class="table">
+          <div class="table-top"></div>
+          <div class="table-leg l"></div>
+          <div class="table-leg r"></div>
+        </div>
+
+        <!-- 桌上与地上物件 -->
+        <div class="obj foodbox hotspot" data-object="foodbox" data-tip="点一下食盒">
+          <div class="box-base"></div><div class="box-lid"></div><div class="box-knob"></div>
+        </div>
+        <div class="obj lion hotspot" data-object="lion" data-tip="点一下醒狮八音盒">
+          <img class="item-img" src="assets/items/02_醒狮八音盒/醒狮八音盒_02_玻璃罩积木款_已抠图.png" alt="醒狮八音盒">
+        </div>
+        <div class="obj sticktube hotspot" data-object="fortune" data-tip="点一下灵签筒，抽一支签">
+          <div class="tube"></div>
+          <div class="sticks"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="obj passbox hotspot" data-object="passbox" data-tip="点一下密码盒">
+          <div class="pbox"></div><div class="pbox-lid"></div><div class="pbox-key"></div>
+        </div>
+        <div class="obj cat hotspot" data-object="cat" data-tip="点一下小猫">
+          <img class="item-img" src="assets/items/05_普通橘猫大头照/橘猫大头照_03_虎斑橘猫抬头.png" alt="小橘猫">
+        </div>
+        <div class="obj kitty hotspot" data-object="kitty" data-tip="点一下 Hello Kitty">
+          <img class="item-img" src="assets/items/01_HelloKitty/HelloKitty_03_经典背带裤坐姿.png" alt="Hello Kitty">
+        </div>
+        <div class="obj sheep hotspot" data-object="sheep" data-tip="点一下小羊">
+          <img class="item-img" src="assets/items/03_羊年吉祥物/羊年吉祥物_01_拿红包小羊.png" alt="拿红包的小羊">
+        </div>
+        <div class="obj dumplings hotspot" data-object="dumplings" data-tip="点一下饺子">
+          <img class="item-img" src="assets/items/dumplings_plate.png" alt="一盘饺子">
+        </div>
+        <div class="obj koi hotspot" data-object="koi" data-tip="点一下锦鲤">
+          <img class="item-img" src="assets/items/04_锦鲤/锦鲤_03_红白锦鲤插画风.png" alt="锦鲤">
+        </div>
+        <canvas id="sparkle-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- 房间 UI -->
+    <div class="room-hud">
+      <div class="hud-clock">
+        <p class="hud-eyebrow">2027 · 阿晶的本命年</p>
+        <p class="hud-date" id="hud-date"></p>
+        <p class="hud-time" id="hud-time"></p>
+      </div>
+      <div class="hud-top">
+        <button class="chip" id="btn-reletter"><span>✉</span>再看一遍信</button>
+        <button class="chip" id="btn-particles"><span>✦</span>回到开场</button>
+        <div class="chip group" id="wall-colors">
+          <span class="chip-label">墙色</span>
+          <button class="swatch red active" data-wall="red"></button>
+          <button class="swatch pink" data-wall="pink"></button>
+          <button class="swatch teal" data-wall="teal"></button>
+          <button class="swatch cream" data-wall="cream"></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tip" class="tip"></div>
+
+    <nav class="room-nav">
+      <button class="nav-btn active" data-view="full">全景</button>
+      <button class="nav-btn" data-view="hearth">炭火</button>
+      <button class="nav-btn" data-view="plum">红梅</button>
+      <button class="nav-btn" data-view="table">茶几</button>
+      <button class="nav-btn" data-view="screen">插屏</button>
+      <button class="nav-btn" data-view="window">窗户</button>
+    </nav>
+
+    <button class="chip chip-menu" id="btn-menu"><span>🏮</span>菜单</button>
+
+    <!-- 交互菜单 -->
+    <div id="menu-panel" class="menu-panel">
+      <h4>交互菜单</h4>
+      <div class="menu-row"><span>炭火声</span><button class="toggle active" data-toggle="ambience">开</button></div>
+      <div class="menu-row"><span>背景音乐</span><button class="toggle" data-toggle="music">关</button></div>
+      <div class="menu-row"><span>放烟花</span><button class="toggle" data-toggle="fireworks">放</button></div>
+      <div class="menu-row"><span>红梅萤火</span><button class="toggle" data-toggle="fireflies">关</button></div>
+      <div class="menu-row"><span>已发现</span><span class="progress" id="egg-progress">0 / 13</span></div>
+    </div>
+  </section>
+
+  <!-- 通知横幅 -->
+  <div id="banner" class="banner"></div>
+
+  <!-- 通用弹窗 -->
+  <div id="modal" class="modal">
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 相册 -->
+  <div id="viewer" class="modal viewer">
+    <div class="album-book">
+      <button class="modal-close" id="viewer-close">×</button>
+      <div class="album-spread">
+        <div class="album-page album-page-left" id="page-left">
+          <div class="page-content" id="page-left-content"></div>
+          <div class="page-num" id="page-left-num"></div>
+        </div>
+        <div class="album-spine"></div>
+        <div class="album-page album-page-right" id="page-right">
+          <div class="page-content" id="page-right-content"></div>
+          <div class="page-num" id="page-right-num"></div>
+        </div>
+      </div>
+      <div class="album-controls">
+        <button class="btn btn-ghost" id="viewer-prev">‹ 上一页</button>
+        <span id="viewer-count"></span>
+        <button class="btn btn-ghost" id="viewer-next">下一页 ›</button>
+        <button class="btn btn-ghost" id="viewer-hide">合上相册</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
