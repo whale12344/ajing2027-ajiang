@@ -1,0 +1,198 @@
+/* ==========================================================
+   13 个可点击物件：红漆 + 鎏金描边 + 柔光落影
+   ========================================================== */
+.obj { position: absolute; z-index: 5; }
+/* 图片物件：填满容器，点击交给外层 .obj */
+.obj .item-img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; pointer-events: none;
+  user-select: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+}
+/* 悬停提示圈：柔光环，不抢戏（椭圆环贴合各物件比例） */
+.obj::after {
+  content: "";
+  position: absolute; inset: -12px -10px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+  pointer-events: none;
+}
+.hotspot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hotspot:hover::after, .hotspot:focus-visible::after {
+  border-color: rgba(246, 220, 156, 0.72);
+  box-shadow: 0 0 24px rgba(246, 220, 156, 0.3), inset 0 0 18px rgba(246, 220, 156, 0.08);
+}
+/* 树与迎春屏是大件：指示环做成贴边的细金框，避免巨大椭圆 */
+.tree::after, .signboard::after {
+  inset: 4px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.tree:hover::after, .tree:focus-visible::after,
+.signboard:hover::after, .signboard:focus-visible::after {
+  border-color: rgba(246, 220, 156, 0.5);
+  box-shadow: 0 0 26px rgba(246, 220, 156, 0.18), inset 0 0 26px rgba(246, 220, 156, 0.08);
+}
+
+/* —— 通用：红漆鎏金面（食盒/醒狮/签筒/密码盒共用） —— */
+.box-base, .box-lid, .pbox, .pbox-lid, .tube {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 200, 0.35),
+    inset 0 -3px 8px rgba(60, 6, 6, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* ===================== 八角红漆食盒 ===================== */
+.foodbox { left: calc(50% - 150px); bottom: 232px; width: 70px; height: 60px; }
+.box-base {
+  position: absolute; bottom: 0; width: 70px; height: 44px;
+  border-radius: 6px; border: 2px solid var(--gold);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 42%),
+    linear-gradient(180deg, #f3a4bc 0%, #d9738f 50%, #b04a68 100%);
+}
+.box-base::after { /* 盒身腰线 */
+  content: "";
+  position: absolute; left: 6px; right: 6px; top: 12px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 220, 156, 0.5), transparent);
+}
+.box-lid {
+  position: absolute; bottom: 40px; left: 8px; width: 54px; height: 34px;
+  border: 2px solid var(--gold); border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent 44%),
+    linear-gradient(180deg, #f8bccf 0%, #dd8aa2 55%, #b85a74 100%);
+  transform: rotate(-12deg); transform-origin: 0 100%;
+  transition: transform 0.5s var(--ease-out);
+}
+.box-lid::after {
+  content: "";
+  position: absolute; left: 8px; right: 8px; top: 8px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 220, 156, 0.55), transparent);
+}
+.foodbox.open .box-lid { transform: rotate(-100deg); }
+.box-knob {
+  position: absolute; bottom: 18px; left: 30px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--gold-grad);
+  box-shadow: 0 0 8px rgba(246, 220, 156, 0.6), inset 0 -2px 2px rgba(120, 70, 20, 0.5);
+}
+
+/* ===================== 醒狮八音盒 ===================== */
+.lion { left: calc(50% - 60px); bottom: 240px; width: 72px; height: 144px; }
+.lion.playing .item-img { animation: lionNod 0.6s ease-in-out infinite alternate; }
+@keyframes lionNod { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(8deg) translateY(-4px); } }
+
+/* ===================== 灵签筒 ===================== */
+.sticktube { left: calc(50% + 40px); bottom: 236px; width: 50px; height: 110px; }
+.tube {
+  position: absolute; bottom: 0; width: 50px; height: 80px;
+  border-radius: 8px 8px 4px 4px;
+  border-top: 4px solid var(--gold);
+  border-bottom: 4px solid var(--gold);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 26% 70%, rgba(0, 0, 0, 0.42)),
+    linear-gradient(90deg, #7a1010 0%, #c42a2a 46%, #8a1414 100%);
+}
+.tube::after { /* 筒身回纹 */
+  content: "";
+  position: absolute; left: 8px; right: 8px; top: 26px; height: 18px;
+  border-radius: 50%;
+  border-top: 1px dashed rgba(246, 220, 156, 0.45);
+  border-bottom: 1px dashed rgba(246, 220, 156, 0.3);
+}
+.sticks { position: absolute; bottom: 76px; left: 12px; width: 26px; }
+.sticks span {
+  position: absolute; bottom: 0; width: 5px; height: 40px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff0c6, #f6dc9c 40%, #c9a25a);
+  box-shadow: 0 0 6px rgba(246, 220, 156, 0.35);
+}
+.sticks span:nth-child(1) { left: 0; height: 36px; transform: rotate(-6deg); }
+.sticks span:nth-child(2) { left: 7px; height: 44px; }
+.sticks span:nth-child(3) { left: 14px; height: 38px; transform: rotate(5deg); }
+.sticks span:nth-child(4) { left: 21px; height: 32px; transform: rotate(10deg); }
+.sticks span:nth-child(5) { left: 10px; height: 48px; transform: rotate(-2deg); }
+
+/* ===================== 同心密码盒 ===================== */
+.passbox { left: calc(50% + 120px); bottom: 236px; width: 70px; height: 70px; }
+.pbox {
+  position: absolute; bottom: 0; width: 70px; height: 48px;
+  border-radius: 6px; border: 2px solid var(--gold);
+  background:
+    linear-gradient(180deg, rgba(255, 220, 170, 0.26), transparent 42%),
+    linear-gradient(180deg, #d13a34 0%, #a01d1d 50%, #7a1010 100%);
+}
+.pbox::after { /* 锁扣金线 */
+  content: "";
+  position: absolute; left: 10px; right: 10px; top: 10px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 220, 156, 0.55), transparent);
+}
+/* 盒内：解锁后才露出的米白内衬与暖光 */
+.passbox::before {
+  content: "";
+  position: absolute; left: 14px; right: 14px; bottom: 42px; height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 240, 200, 0.95), rgba(246, 220, 156, 0.35) 60%, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.5s 0.3s;
+  pointer-events: none;
+}
+.passbox.unlocked::before { opacity: 1; }
+.pbox-lid {
+  position: absolute; bottom: 44px; left: 6px; width: 58px; height: 36px;
+  border: 2px solid var(--gold); border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255, 225, 180, 0.3), transparent 44%),
+    linear-gradient(180deg, #e04640 0%, #b02323 55%, #8a1414 100%);
+  transform-origin: 0 100%;
+  transition: transform 0.6s var(--ease-out);
+}
+/* 未解锁：盖子合上，扣在盒顶，带一道金锁扣 */
+.passbox:not(.unlocked) .pbox-lid {
+  transform: rotate(0deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+}
+.passbox:not(.unlocked) .pbox-lid::before {
+  content: "";
+  position: absolute; left: 50%; bottom: -8px; width: 16px; height: 12px;
+  margin-left: -8px;
+  border: 2px solid var(--gold); border-top: none;
+  border-radius: 0 0 5px 5px;
+  background: var(--gold-grad);
+  box-shadow: 0 0 8px rgba(246, 220, 156, 0.55);
+}
+/* 解锁后：盖子向后翻开，露出盒内 */
+.passbox.unlocked .pbox-lid {
+  transform: rotate(-100deg);
+}
+.pbox-key {
+  position: absolute; bottom: 18px; left: 28px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold-grad);
+  box-shadow: 0 0 10px rgba(246, 220, 156, 0.65), inset 0 -3px 3px rgba(120, 70, 20, 0.5);
+}
+
+/* ===================== 围炉橘猫 ===================== */
+.cat { left: calc(50% + 230px); bottom: 90px; width: 76px; height: 104px; }
+.cat.happy .item-img { animation: catPurr 0.25s ease-in-out infinite alternate; }
+@keyframes catPurr { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+
+/* ===================== Hello Kitty（阿晶的本命年护身猫） ===================== */
+.kitty { left: calc(50% + 330px); bottom: 84px; width: 90px; height: 100px; }
+.kitty.happy .item-img { animation: kittyNod 0.4s ease-in-out 3; }
+@keyframes kittyNod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-8deg) translateY(-3px); } }
+
+/* ===================== 丁未金羊 ===================== */
+.sheep { left: calc(50% - 300px); bottom: 100px; width: 110px; height: 110px; }
+.sheep.pulse .item-img { animation: sheepBounce 0.7s ease-out; }
+@keyframes sheepBounce { 0% { transform: scale(1); } 35% { transform: scale(1.12, 0.9) translateY(4px); } 65% { transform: scale(0.96, 1.08) translateY(-10px); } 100% { transform: scale(1); } }
+
+/* ===================== 除夕饺子 ===================== */
+.dumplings { left: calc(50% - 60px); bottom: 120px; width: 110px; height: 56px; }
+.dumplings:active .item-img { animation: plateWiggle 0.6s ease-in-out; }
+@keyframes plateWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg) scale(1.04); } 75% { transform: rotate(4deg) scale(1.04); } }
+
+/* ===================== 锦鲤 ===================== */
+.koi { left: calc(50% + 120px); bottom: 100px; width: 100px; height: 102px; }
+.koi.swim { animation: koiJump 1s ease-in-out; }
+@keyframes koiJump { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-60px) rotate(-20deg); } 70% { transform: translateY(-30px) rotate(10deg); } }
