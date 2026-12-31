@@ -224,8 +224,10 @@
   background: var(--gold-grad);
   box-shadow: 0 0 10px rgba(240, 200, 120, 0.7), inset 0 -2px 2px rgba(120, 70, 20, 0.5);
 }
-.couplet.left { left: calc(50% - 340px); }
-.couplet.right { right: calc(50% - 340px); }
+/* 对联紧贴月洞窗两侧：避开左侧红梅树（x 120–640）与右侧火盆（x 1100–1500），层级抬到花枝之上 */
+.couplet { z-index: 4; }
+.couplet.left { left: calc(50% - 300px); }
+.couplet.right { right: calc(50% - 300px); }
 
 /* ===================== 灯笼 ===================== */
 .lantern {

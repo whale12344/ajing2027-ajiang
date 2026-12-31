@@ -64,6 +64,12 @@ window.NY_CONFIG = {
     { src: "assets/photos/memories/memory-12.jpg", title: "这才是我最最珍贵的四有" },
     { src: "assets/photos/memories/memory-13.jpg", title: "臭宝一直在学我" },
     { src: "assets/photos/memories/memory-14.jpg", title: "摄影师，你好好拍！" },
+    { src: "assets/photos/memories/memory-15.jpg", title: "我们两个到底在惊讶些什么？" },
+    { src: "assets/photos/memories/memory-16.jpg", title: "偷拍阿晶做美甲" },
+    { src: "assets/photos/memories/memory-17.jpg", title: "很好地体现出两个人的肤色" },
+    { src: "assets/photos/memories/memory-18.jpg", title: "我宝儿说这张很装" },
+    { src: "assets/photos/memories/memory-19.jpg", title: "谢邀，人在诛仙台" },
+    { src: "assets/photos/memories/memory-20.jpg", title: "感谢你的朋友给我留最大的位置" },
   ],
 
   // 灵签筒的签文

@@ -2,6 +2,19 @@
    2027 新年祝福网站 · 基础样式
    深红 / 鎏金 / 米白 · 除夕夜的中式雅居
    ========================================================== */
+/* 嵌入字体：只含本站用到的 ~670 个字符，每种约 150 KB */
+@font-face {
+  font-family: "Site Zhongsong";
+  src: url("../assets/fonts/zhongsong-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Site Kaiti";
+  src: url("../assets/fonts/kaiti-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   /* —— 品牌色 —— */
   --red: #a51f1f;
@@ -54,8 +67,9 @@
   --dur-in: 0.24s;
   --dur-out: 0.16s;
 
-  /* —— 字体 —— */
-  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "PingFang SC", "Microsoft YaHei", serif;
+  /* —— 字体：正文楷体，标题/按钮/物件名中宋 —— */
+  --font-serif: "Site Kaiti", "STKaiti", "KaiTi", "楷体", "Songti SC", "SimSun", serif;
+  --font-title: "Site Zhongsong", "STZhongsong", "华文中宋", "Songti SC", "SimSun", serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -83,6 +97,13 @@ body::before {
     linear-gradient(180deg, #1a0505 0%, #120303 60%, #0b0202 100%);
 }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* 标题、按钮、导航、提示等「招牌类」文字统一用中宋 */
+h1, h2, h3, h4,
+.btn, .chip, .nav-btn, .tip, .banner,
+.eyebrow, .hud-eyebrow, .fortune-badge, .kitty-egg, .album-title, .polaroid-cap {
+  font-family: var(--font-title);
+}
 button, a { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 img { display: block; max-width: 100%; }
 
@@ -166,7 +187,7 @@ img { display: block; max-width: 100%; }
 }
 .btn-wide { width: 100%; padding: 15px 20px; margin-top: 26px; font-size: 16px; }
 
-.eyebrow { font-size: 12px; letter-spacing: 4px; color: var(--gold-light); opacity: 0.92; }
+.eyebrow { font-size: 14px; letter-spacing: 4px; color: var(--gold-light); opacity: 0.92; }
 .eyebrow.dark { color: var(--paper-soft); }
 
 /* ===================== 场景一：粒子红梅开场 ===================== */
@@ -263,9 +284,9 @@ img { display: block; max-width: 100%; }
 .corner.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
 .corner.bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
 .corner.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
-.letter-sub { text-align: center; font-size: 13px; color: var(--paper-soft); letter-spacing: 2px; margin-top: 6px; }
-.letter-body { margin-top: 22px; line-height: 2; font-size: 15.5px; color: var(--paper-ink); }
-.letter-salutation { font-weight: 700; font-size: 18px; margin-bottom: 10px; color: #3a1a12; }
+.letter-sub { text-align: center; font-size: 15px; color: var(--paper-soft); letter-spacing: 2px; margin-top: 6px; }
+.letter-body { margin-top: 22px; line-height: 2; font-size: 18px; color: var(--paper-ink); }
+.letter-salutation { font-weight: 700; font-size: 22px; margin-bottom: 10px; color: #3a1a12; }
 .letter-body p { margin-bottom: 4px; }
 .letter-sign { text-align: right; margin-top: 18px; color: #5a3320; letter-spacing: 1px; }
 .skip-link {
